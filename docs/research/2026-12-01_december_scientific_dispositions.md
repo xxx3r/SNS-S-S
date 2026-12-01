@@ -121,12 +121,13 @@ December runs.
 
 - **Traceable inheritance.** [SIM2 #139](https://github.com/xxx3r/SNS-S-S/pull/139)
   supplied the four-case aggregate. The [#149 receipt](../../automation/runs/2026/11/RUN-20261106T195630000000Z-daily-research-operator-58aa646c639d89a7eb1f.json)
-  explicitly cites it and changed a decision: use a non-generating
-  eligibility audit instead of a fifth case. The accepted audit found
-  role-only credit and no recoverable event trace. Operational sensing
-  eligibility therefore survived as unknown. The interval from #139's
-  accepted commit to #149's accepted commit was about 5 days 4 hours.
-  That is observed elapsed time, independent of when the question first became actionable.
+  explicitly ties the accepted aggregate to a bounded, non-generating
+  eligibility audit that preserved the four consumed cases. The accepted audit
+  found role-only credit and no recoverable event trace. Operational sensing
+  eligibility therefore survived as unknown. The GitHub merges for #139
+  (Nov 1, 16:28:42 UTC) and #149 (Nov 6, 20:18:16 UTC) were 5 days,
+  3 hours, 49 minutes and 34 seconds apart. When the question first became
+  actionable remains unknown.
 - **Mixed recovery.** The [October 31 issue note](https://github.com/xxx3r/SNS-S-S/issues/103#issuecomment-6553368599)
   reports that Daily recognized the consumed [SIM3 #134](https://github.com/xxx3r/SNS-S-S/pull/134)
   replay and avoided repetition, but stopped instead of taking an independent
