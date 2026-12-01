@@ -8,8 +8,8 @@
       "automation_title": "SNS Pre-Game Triage",
       "scheduler_managed": true,
       "desired_enabled": true,
-      "timing_mode": "flexible_schedule",
-      "schedule": "BEGIN:VEVENT\nDTSTART:20260808T100000\nRRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA;BYHOUR=10;BYMINUTE=0;BYSECOND=0\nEND:VEVENT",
+      "timing_mode": "exact_schedule",
+      "schedule": "BEGIN:VEVENT\nDTSTART:20260803T120000Z\nRRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA;BYHOUR=6;BYMINUTE=0;BYSECOND=0\nEND:VEVENT",
       "order": 10
     },
     {
@@ -20,6 +20,15 @@
       "timing_mode": "exact_schedule",
       "schedule": "BEGIN:VEVENT\nDTSTART:20260711T130000\nRRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA;BYHOUR=13;BYMINUTE=0;BYSECOND=0\nEND:VEVENT",
       "order": 20
+    },
+    {
+      "loop_id": "post-game-research",
+      "automation_title": "SNS Post-Game Research",
+      "scheduler_managed": true,
+      "desired_enabled": true,
+      "timing_mode": "exact_schedule",
+      "schedule": "BEGIN:VEVENT\nDTSTART:20261102T160000\nRRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA;BYHOUR=16;BYMINUTE=0;BYSECOND=0\nEND:VEVENT",
+      "order": 25
     },
     {
       "loop_id": "weekly-evidence-synthesis",
@@ -52,7 +61,7 @@
       "loop_id": "observatory-projection",
       "automation_title": "SNS Daily Observatory Refresh",
       "scheduler_managed": true,
-      "desired_enabled": true,
+      "desired_enabled": false,
       "timing_mode": "flexible_schedule",
       "schedule": "BEGIN:VEVENT\nDTSTART:20260731T150000\nRRULE:FREQ=DAILY;BYHOUR=15;BYMINUTE=0;BYSECOND=0\nEND:VEVENT",
       "order": 60
@@ -60,9 +69,9 @@
   ],
   "slot_policy": {
     "active_task_limit": 5,
-    "external_reserved_task": "Aurora Daily Vector",
+    "external_reserved_task": "none; four active SNS research tasks plus two configured paused tasks within five-slot budget",
     "monthly_normal_state": "paused",
-    "monthly_review_swap": "Before the next Monthly review, pause Observatory and enable Monthly; after accepted Monthly disposition, pause Monthly and resume Observatory. Human-authorized scheduler reconciliation only; Calendar reminder does not itself perform the swap.",
-    "review_gate": "2026-10-18: accepted human midmonth decisions are recorded in calendar/monthly/2026-10.md; 2026-10-30: separate renewal decision before the current policy expires at 2026-11-01T06:00:00Z."
+    "monthly_review_swap": "Human-directed manual observatory publication. Observatory remains paused for compute savings, Monthly remains paused until an explicit review slot swap or manually authorized run; do not auto-enable either.",
+    "review_gate": "2026-11-06 human-authorized November Research Wheel v3, four active research tasks; Observatory paused for manual November 7 publication, Monthly paused. November 15 science review remains; authority expires 2026-12-01T07:00:00Z."
   }
 }

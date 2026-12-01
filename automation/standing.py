@@ -11,14 +11,15 @@ from pathlib import PurePosixPath
 from typing import Mapping
 
 ROLE_ACTIONS = {
-    'daily-governance-triage': {'maintenance', 'merge', 'route'},
+    'daily-governance-triage': {'maintenance', 'merge', 'route', 'implement'},
     'daily-research-operator': {'implement', 'merge'},
-    'weekly-evidence-synthesis': {'implement', 'maintenance', 'merge', 'activate', 'terminalize', 'route'},
+    'post-game-research': {'implement', 'merge'},
+    'weekly-evidence-synthesis': {'implement', 'maintenance', 'merge', 'activate', 'terminalize', 'route', 'literature'},
     'monthly-governance': {'govern', 'literature', 'merge'},
 }
 BUDGET_CEILINGS = {'worlds':64, 'records':100000, 'runtime_s':600, 'disk_mb':100}
 CAPS = {'daily-governance-triage': 2, 'daily-research-operator': 1,
-        'weekly-evidence-synthesis': 4, 'monthly-governance': 1}
+        'post-game-research': 1, 'weekly-evidence-synthesis': 4, 'monthly-governance': 1}
 ACTION_SURFACES = {
     'implement': ('src/**', 'experiments/**', 'configs/**', 'tests/**', 'outputs/**', 'docs/**', 'automation/runs/**', 'automation/pr_lifecycle/**'),
     'maintenance': ('tests/**', 'docs/**', 'scripts/**', 'automation/runs/**', 'automation/pr_lifecycle/**'),
@@ -69,8 +70,11 @@ def validate_standing_policy(policy: Mapping[str, object]) -> None:
         raise ValueError('invalid standing authority validity/review interval')
     if not policy['research_scopes'] or not policy['required_checks']:
         raise ValueError('standing authority requires research scopes and checks')
-    if set(policy['roles']) != set(ROLE_ACTIONS):
-        raise ValueError('standing authority must specify all four action roles')
+    # Preserve historical four-role policies for exact-source replay; Post-Game
+    # has authority only when explicitly included by a later accepted policy.
+    legacy_roles = set(ROLE_ACTIONS) - {'post-game-research'}
+    if set(policy['roles']) not in (legacy_roles, set(ROLE_ACTIONS)):
+        raise ValueError('standing authority must specify historical or Post-Game role set')
     for role, row in policy['roles'].items():
         if not set(row['actions']) <= ROLE_ACTIONS[role] or not row['actions']:
             raise ValueError('role cannot widen its constitutional action set')
@@ -126,12 +130,19 @@ def validate_standing_request(policy: Mapping[str, object], request: Mapping[str
         # Tests of authority and their helpers are control-plane law, not routine maintenance.
         if action != 'govern' and (path.startswith('automation/') and not path.startswith(('automation/runs/', 'automation/pr_lifecycle/', 'automation/quest_history/')) or path.startswith('tests/test_automation_')):
             raise ValueError('control-plane changes require a dedicated human transaction')
+    # Wheel v3: human-approved Pre-Game implement means only non-generating
+    # scientific preparation in docs/tests. Historical policies remain valid.
+    if role == 'daily-governance-triage' and action == 'implement':
+        if any(not (fnmatchcase(path, 'docs/**') or fnmatchcase(path, 'tests/**')) for path in request['paths']):
+            raise ValueError('Pre-Game research preparation must be docs/tests only')
     budgets = request['budgets']
     if not isinstance(budgets, dict) or set(budgets) != set(policy['budget_caps']):
         raise ValueError('request must declare all budget dimensions')
     for name, amount in budgets.items():
         if type(amount) is not int or not 0 <= amount <= policy['budget_caps'][name]:
             raise ValueError('experiment budget outside standing cap')
+    if role == 'daily-governance-triage' and action == 'implement' and budgets['worlds'] != 0:
+        raise ValueError('Pre-Game research preparation cannot generate worlds')
     if not isinstance(request['evidence_refs'], list):
         raise ValueError('evidence_refs must be a list')
     if (action in {'activate', 'terminalize', 'merge'} or routes_quest_state) and not request['evidence_refs']:

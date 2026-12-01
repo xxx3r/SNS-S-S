@@ -1,0 +1,127 @@
+{
+  "schema": "sns.standing-authority.v1",
+  "policy_id": "STAND-20261201-SNS-RESEARCH-WHEEL-V3",
+  "authority": "explicit-human",
+  "recorded_at": "2026-12-01T20:13:46Z",
+  "review_at": "2026-12-15T18:00:00Z",
+  "expires_at": "2027-01-01T07:00:00Z",
+  "research_scopes": {
+    "thermal-storage": "Declared thermal, storage, eclipse and survival model questions; protected architecture choices remain reserved.",
+    "swarm-power": "Existing illumination, coverage, GEO delivery and beam-control models.",
+    "materials": "PV degradation and metasurface abstraction within declared material assumptions.",
+    "resource-intelligence": "ARCI score/confidence and synthetic target measurement.",
+    "research-tooling": "Reproducibility, evidence parsing and research instrumentation; no authority/CI changes.",
+    "public-synthesis": "Prepare research explanations; external publication belongs to Observatory."
+  },
+  "roles": {
+    "daily-governance-triage": {
+      "actions": [
+        "maintenance",
+        "merge",
+        "route",
+        "implement"
+      ],
+      "max_transactions": 2,
+      "write_surfaces": [
+        "automation/runs/**",
+        "automation/pr_lifecycle/**",
+        "src/**",
+        "experiments/**",
+        "configs/**",
+        "tests/**",
+        "outputs/**",
+        "docs/**",
+        "scripts/**"
+      ]
+    },
+    "daily-research-operator": {
+      "actions": [
+        "implement",
+        "merge"
+      ],
+      "max_transactions": 1,
+      "write_surfaces": [
+        "automation/runs/**",
+        "automation/pr_lifecycle/**",
+        "src/**",
+        "experiments/**",
+        "configs/**",
+        "tests/**",
+        "outputs/**",
+        "docs/**"
+      ]
+    },
+    "weekly-evidence-synthesis": {
+      "actions": [
+        "literature",
+        "implement",
+        "merge",
+        "route"
+      ],
+      "max_transactions": 2,
+      "write_surfaces": [
+        "automation/runs/**",
+        "automation/pr_lifecycle/**",
+        "src/**",
+        "experiments/**",
+        "configs/**",
+        "tests/**",
+        "outputs/**",
+        "docs/**",
+        "quests/**",
+        "memory/mem_log_short.md",
+        "scripts/**",
+        "calendar/evidence/**",
+        "calendar/belief_events/**",
+        "calendar/roundups/**",
+        "automation/quest_history/**"
+      ]
+    },
+    "monthly-governance": {
+      "actions": [
+        "govern",
+        "literature",
+        "merge"
+      ],
+      "max_transactions": 1,
+      "write_surfaces": [
+        "automation/runs/**",
+        "automation/pr_lifecycle/**",
+        "quests/**",
+        "memory/mem_log_short.md",
+        "calendar/**",
+        "automation/standing/**",
+        "automation/delegations/**"
+      ]
+    },
+    "post-game-research": {
+      "actions": [
+        "implement",
+        "merge"
+      ],
+      "max_transactions": 1,
+      "write_surfaces": [
+        "automation/runs/**",
+        "automation/pr_lifecycle/**",
+        "src/**",
+        "experiments/**",
+        "configs/**",
+        "tests/**",
+        "outputs/**",
+        "docs/**"
+      ]
+    }
+  },
+  "budget_caps": {
+    "worlds": 64,
+    "records": 100000,
+    "runtime_s": 600,
+    "disk_mb": 100
+  },
+  "required_checks": [
+    "python -m pytest -q",
+    "python -m automation.cli validate-repository",
+    "baseline-artifacts"
+  ],
+  "rationale": "Explicit human approval on December 1, 2026: renew Wheel v3 through January 1, 2027, preserving all November research scopes, role actions, transaction caps, write surfaces, required checks and aggregate budgets. December strategic emphasis: physical closure and a 2027 bench-test specification. No new quest membership, protected architecture, world-generation freeze, sealed holdout access, scheduler change or retroactive authority. Effective only upon qualified acceptance on canonical main."
+}

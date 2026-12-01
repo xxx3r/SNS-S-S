@@ -1,5 +1,11 @@
 # October 25 research intake | Autonomous-team handoff and scientific decision gates
 
+> Historical October 25 handoff. The single SIM3 replay was later consumed in
+> [PR #134](https://github.com/xxx3r/SNS-S-S/pull/134), whose receipt discloses
+> post-execution standing validation. Preserve the replay and its qualification
+> limits. For current authority and priorities, use the
+> [December decision](../../calendar/monthly/2026-12.md) and current standing pointer.
+
 **Status:** proposed information handoff only. **Not** a scheduler prompt, new role contract, standing request, quest activation, implementation plan, scientific decision, or accepted baseline mutation.
 
 ## Immediately executable work is unchanged
