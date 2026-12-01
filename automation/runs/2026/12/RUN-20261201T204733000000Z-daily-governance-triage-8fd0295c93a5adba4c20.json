@@ -1,0 +1,193 @@
+{
+  "artifacts": [
+    "scripts/roundup_to_quests.py",
+    "tests/test_roundup_cli_collision.py",
+    "automation/runs/2026/12/RUN-20261201T204733000000Z-daily-governance-triage-8fd0295c93a5adba4c20.json"
+  ],
+  "belief_effects": [],
+  "checks": [
+    {
+      "evidence": "The December maintenance preflight passed before the new rollback fix. Maintenance and merge requests were refreshed for the actual receipt paths; this is not preflight for the original November authoring.",
+      "name": "standing request preflight",
+      "status": "passed"
+    },
+    {
+      "evidence": "323 passed at implementation head 98f058e in hosted tests run 46741772176. Repeat at receipt-bearing head before merge.",
+      "name": "python -m pytest -q",
+      "status": "passed"
+    },
+    {
+      "evidence": "Hosted transaction run 46741772293 passed semantic validation and full pytest on implementation head. Repeat on receipt-bearing head.",
+      "name": "python -m automation.cli validate-repository",
+      "status": "passed"
+    },
+    {
+      "evidence": "Hosted baseline-artifacts run 46741772187 passed on implementation head. Repeat on receipt-bearing head.",
+      "name": "baseline-artifacts",
+      "status": "passed"
+    },
+    {
+      "evidence": "Separate Terra review verified the collision/rollback logic and called out non-atomicity with external replacement or abrupt termination. The receipt-bearing head requires separate review.",
+      "name": "implementation-head semantic review",
+      "status": "passed"
+    }
+  ],
+  "consumed_ids": [],
+  "contract_version": "2.0.0",
+  "created_at": "2026-12-01T20:50:18.568443+00:00",
+  "decision_effect": "Continue the existing human-requested proposal staging repair in December and preserve prior staging bytes across normal collisions, retaining the November chronology.",
+  "loop_id": "daily-governance-triage",
+  "next_action": "Check the receipt-bearing head and current ownership, then merge PR 151 with an expected-head lease. Preserve the separately accepted whitespace-alias result.",
+  "observability": {
+    "administrative_transactions": 1,
+    "continuity": "independent",
+    "scientific_artifacts": 0
+  },
+  "pr_context": {
+    "implementation_head": "98f058ebe6c5e8f1a20f1ee227c0cc23be38c884",
+    "publication_branch": "repair/calendar-staging-collision-20261119",
+    "publication_pull_request": 151,
+    "target_pull_requests": [
+      151
+    ]
+  },
+  "quest_context": {
+    "acceptance_slice": "Current continuation of PR 151 proposal staging preservation",
+    "claim_boundary": "Zero-world proposal-only maintenance. Cleanup handles ordinary write exceptions under cooperative staging; no cross-process isolation, crash atomicity, whitespace-alias repair or canonical ingestion claim.",
+    "quest_id": "QST-CALENDAR-0001",
+    "scope": "research-tooling"
+  },
+  "receipt_kind": "run",
+  "run_id": "RUN-20261201T204733000000Z-daily-governance-triage-8fd0295c93a5adba4c20",
+  "schema": "sns.loop-run.v2",
+  "source_commit": "6db94ead5513463e75fbe16358efab3bd2824fcf",
+  "standing_execution": {
+    "policy_json": "{\n  \"schema\": \"sns.standing-authority.v1\",\n  \"policy_id\": \"STAND-20261201-SNS-RESEARCH-WHEEL-V3\",\n  \"authority\": \"explicit-human\",\n  \"recorded_at\": \"2026-12-01T20:13:46Z\",\n  \"review_at\": \"2026-12-15T18:00:00Z\",\n  \"expires_at\": \"2027-01-01T07:00:00Z\",\n  \"research_scopes\": {\n    \"thermal-storage\": \"Declared thermal, storage, eclipse and survival model questions; protected architecture choices remain reserved.\",\n    \"swarm-power\": \"Existing illumination, coverage, GEO delivery and beam-control models.\",\n    \"materials\": \"PV degradation and metasurface abstraction within declared material assumptions.\",\n    \"resource-intelligence\": \"ARCI score/confidence and synthetic target measurement.\",\n    \"research-tooling\": \"Reproducibility, evidence parsing and research instrumentation; no authority/CI changes.\",\n    \"public-synthesis\": \"Prepare research explanations; external publication belongs to Observatory.\"\n  },\n  \"roles\": {\n    \"daily-governance-triage\": {\n      \"actions\": [\n        \"maintenance\",\n        \"merge\",\n        \"route\",\n        \"implement\"\n      ],\n      \"max_transactions\": 2,\n      \"write_surfaces\": [\n        \"automation/runs/**\",\n        \"automation/pr_lifecycle/**\",\n        \"src/**\",\n        \"experiments/**\",\n        \"configs/**\",\n        \"tests/**\",\n        \"outputs/**\",\n        \"docs/**\",\n        \"scripts/**\"\n      ]\n    },\n    \"daily-research-operator\": {\n      \"actions\": [\n        \"implement\",\n        \"merge\"\n      ],\n      \"max_transactions\": 1,\n      \"write_surfaces\": [\n        \"automation/runs/**\",\n        \"automation/pr_lifecycle/**\",\n        \"src/**\",\n        \"experiments/**\",\n        \"configs/**\",\n        \"tests/**\",\n        \"outputs/**\",\n        \"docs/**\"\n      ]\n    },\n    \"weekly-evidence-synthesis\": {\n      \"actions\": [\n        \"literature\",\n        \"implement\",\n        \"merge\",\n        \"route\"\n      ],\n      \"max_transactions\": 2,\n      \"write_surfaces\": [\n        \"automation/runs/**\",\n        \"automation/pr_lifecycle/**\",\n        \"src/**\",\n        \"experiments/**\",\n        \"configs/**\",\n        \"tests/**\",\n        \"outputs/**\",\n        \"docs/**\",\n        \"quests/**\",\n        \"memory/mem_log_short.md\",\n        \"scripts/**\",\n        \"calendar/evidence/**\",\n        \"calendar/belief_events/**\",\n        \"calendar/roundups/**\",\n        \"automation/quest_history/**\"\n      ]\n    },\n    \"monthly-governance\": {\n      \"actions\": [\n        \"govern\",\n        \"literature\",\n        \"merge\"\n      ],\n      \"max_transactions\": 1,\n      \"write_surfaces\": [\n        \"automation/runs/**\",\n        \"automation/pr_lifecycle/**\",\n        \"quests/**\",\n        \"memory/mem_log_short.md\",\n        \"calendar/**\",\n        \"automation/standing/**\",\n        \"automation/delegations/**\"\n      ]\n    },\n    \"post-game-research\": {\n      \"actions\": [\n        \"implement\",\n        \"merge\"\n      ],\n      \"max_transactions\": 1,\n      \"write_surfaces\": [\n        \"automation/runs/**\",\n        \"automation/pr_lifecycle/**\",\n        \"src/**\",\n        \"experiments/**\",\n        \"configs/**\",\n        \"tests/**\",\n        \"outputs/**\",\n        \"docs/**\"\n      ]\n    }\n  },\n  \"budget_caps\": {\n    \"worlds\": 64,\n    \"records\": 100000,\n    \"runtime_s\": 600,\n    \"disk_mb\": 100\n  },\n  \"required_checks\": [\n    \"python -m pytest -q\",\n    \"python -m automation.cli validate-repository\",\n    \"baseline-artifacts\"\n  ],\n  \"rationale\": \"Explicit human approval on December 1, 2026: renew Wheel v3 through January 1, 2027, preserving all November research scopes, role actions, transaction caps, write surfaces, required checks and aggregate budgets. December strategic emphasis: physical closure and a 2027 bench-test specification. No new quest membership, protected architecture, world-generation freeze, sealed holdout access, scheduler change or retroactive authority. Effective only upon qualified acceptance on canonical main.\"\n}\n",
+    "requests": [
+      {
+        "acceptance_slice": "Current continuation of PR 151 proposal staging preservation",
+        "action": "maintenance",
+        "budgets": {
+          "disk_mb": 1,
+          "records": 0,
+          "runtime_s": 0,
+          "worlds": 0
+        },
+        "evidence_refs": [
+          "https://github.com/xxx3r/SNS-S-S/pull/151",
+          "https://github.com/xxx3r/SNS-S-S/pull/150"
+        ],
+        "loop_id": "daily-governance-triage",
+        "paths": [
+          "scripts/roundup_to_quests.py",
+          "tests/test_roundup_cli_collision.py",
+          "automation/runs/2026/12/RUN-20261201T204733000000Z-daily-governance-triage-8fd0295c93a5adba4c20.json"
+        ],
+        "scope": "research-tooling",
+        "transaction_count": 1
+      },
+      {
+        "acceptance_slice": "Current continuation of PR 151 proposal staging preservation",
+        "action": "merge",
+        "budgets": {
+          "disk_mb": 1,
+          "records": 0,
+          "runtime_s": 0,
+          "worlds": 0
+        },
+        "evidence_refs": [
+          "https://github.com/xxx3r/SNS-S-S/pull/151",
+          "https://github.com/xxx3r/SNS-S-S/pull/150"
+        ],
+        "loop_id": "daily-governance-triage",
+        "paths": [
+          "scripts/roundup_to_quests.py",
+          "tests/test_roundup_cli_collision.py",
+          "automation/runs/2026/12/RUN-20261201T204733000000Z-daily-governance-triage-8fd0295c93a5adba4c20.json"
+        ],
+        "scope": "research-tooling",
+        "transaction_count": 1
+      }
+    ],
+    "trigger_id": "daily-governance-triage:2026-12-01T20:47:33+00:00"
+  },
+  "state_snapshot": {
+    "fingerprint": "sha256:5c0a3736ec3e0cc161d472c001a44d406a9535f7b2c6e0b15477b7fa26eaf446",
+    "open_prs": [
+      {
+        "draft": false,
+        "head_sha": "10dc05f29107afe280d83120df2191182104c8aa",
+        "number": 140,
+        "state": "open"
+      },
+      {
+        "draft": true,
+        "head_sha": "98f058ebe6c5e8f1a20f1ee227c0cc23be38c884",
+        "number": 151,
+        "state": "open"
+      }
+    ],
+    "records": [
+      {
+        "git_blob_sha": "946a8fa70cfc94f8293168f4bdd5e1549d70dc70",
+        "path": "automation/contracts/daily-governance-triage.v2.md",
+        "role": "active_contract"
+      },
+      {
+        "git_blob_sha": "e04e7ae548cd6ccb941631696353ff820f90b9a7",
+        "path": "quests/active/README.md",
+        "role": "active_quest_index"
+      },
+      {
+        "git_blob_sha": "4a9ccd024eef8f7b05ed7eef3be5aa37cf425150",
+        "path": "memory/mem_log_short.md",
+        "role": "canonical_memory"
+      },
+      {
+        "git_blob_sha": "6286eeb13610b2cd2b5cc33b3614a1b51ac40026",
+        "path": "calendar/monthly/2026-12.md",
+        "role": "monthly_decision"
+      },
+      {
+        "git_blob_sha": "9dc7376671111acf082077f32aaefaf9f4f92ade",
+        "path": "quests/active/QST-CALENDAR-0001-roundup-parser.md",
+        "role": "quest_scope"
+      },
+      {
+        "git_blob_sha": "2ffd3a06afff302111d42c17c9393ef0ae44d6d8",
+        "path": "quests/research_graph.json",
+        "role": "research_graph"
+      },
+      {
+        "git_blob_sha": "c4280ca89db13a505cdf96f3a8b6b02bac3a93ee",
+        "path": "automation/runtime_manifest.json",
+        "role": "runtime_manifest"
+      },
+      {
+        "git_blob_sha": "0157fd5983471f04a6100a99efb6dc112caeb049",
+        "path": "AGENTS.md",
+        "role": "stable_law"
+      },
+      {
+        "git_blob_sha": "7d6d6583ff80d8aed94ea955058d084ce39f5d1a",
+        "path": "automation/standing/2026-12.v3.json",
+        "role": "standing_authority"
+      },
+      {
+        "git_blob_sha": "1c38609defef73f7946a70cd8cabd8c19b1c429a",
+        "path": "automation/standing/current.json",
+        "role": "standing_pointer"
+      },
+      {
+        "git_blob_sha": "9eea9ee248554da95fff3aa39f5e4e2e361ca02b",
+        "path": "automation/state_ownership.json",
+        "role": "state_ownership"
+      }
+    ],
+    "schema": "sns.state-snapshot.v1",
+    "source_commit": "6db94ead5513463e75fbe16358efab3bd2824fcf"
+  },
+  "terminal_state": "DONE_WITH_LIMITATIONS",
+  "trigger": "explicit-human",
+  "trigger_time": "2026-12-01T20:47:33+00:00"
+}
