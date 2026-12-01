@@ -10,8 +10,8 @@ SIM2 record and the independent PV question raised in [PR #140](https://github.c
 [committed result](../../outputs/qst_sim_0002/rotation_policy_comparison.json) reports
 a survey-minus-baseline mean fresh-coverage difference of `0.007575757575757569`
 at both 7200 s and 43200 s rotation periods. All cases ended at 25% fresh coverage
-with zero dead agents. Equal gains establish no rotation-regime difference and
-the result supplies no survival advantage.
+with zero dead agents. This fixed matrix detected no rotation-regime difference
+or survival advantage.
 
 [PR #149](https://github.com/xxx3r/SNS-S-S/pull/149) subsequently
 [audited the observation gate](../../outputs/qst_sim_0002/observation_eligibility_audit.json).
