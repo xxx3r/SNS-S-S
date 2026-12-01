@@ -1,0 +1,83 @@
+{
+  "experiment": "SNS-MOIRE-001",
+  "status": "exploratory noncanonical, simulation-first",
+  "source": "https://doi.org/10.1038/s41377-026-02533-w",
+  "geometry": {
+    "grid": 256,
+    "width_m": 0.012,
+    "wavelength_m": 8.5e-07,
+    "launch_radius_m": 0.0017,
+    "envelope_waist_m": 0.0011,
+    "ring_spatial_frequency_cycles_per_m": 1225.0,
+    "block_at_z_m": 0.25,
+    "receiver_at_z_m": 0.85,
+    "receiver_radius_m": 0.0008,
+    "obstacle_radius_m": 0.00045
+  },
+  "receiver_model": {
+    "modulation": "on-off keying",
+    "launched_photons_for_bit1": 70.0,
+    "background_mean_photons": 0.2,
+    "decision_threshold_counts": 5
+  },
+  "clean_zero_offset": {
+    "gaussian": {
+      "fraction": 0.438953913370555,
+      "ber": 1.129901973392321e-06
+    },
+    "bessel24": {
+      "fraction": 0.44304243405881183,
+      "ber": 1.1297231496385989e-06
+    },
+    "untwisted6": {
+      "fraction": 0.25164910330334417,
+      "ber": 4.9827191413938854e-05
+    },
+    "moire13": {
+      "fraction": 0.31204422012486954,
+      "ber": 2.7172822712793256e-06
+    },
+    "moire28": {
+      "fraction": 0.38714812734400084,
+      "ber": 1.1478420752923821e-06
+    }
+  },
+  "center_block_zero_offset": {
+    "gaussian": {
+      "fraction": 0.2036552219910042,
+      "ber": 0.0006449817108511057,
+      "remaining_total_fraction": 0.8290996689049578
+    },
+    "bessel24": {
+      "fraction": 0.1819264189254453,
+      "ber": 0.0019608506344120803,
+      "remaining_total_fraction": 0.6094665763521987
+    },
+    "untwisted6": {
+      "fraction": 0.13519674379738061,
+      "ber": 0.01814826817255098,
+      "remaining_total_fraction": 0.8173759223812742
+    },
+    "moire13": {
+      "fraction": 0.1542149914701936,
+      "ber": 0.007578689343148895,
+      "remaining_total_fraction": 0.7541790289309216
+    },
+    "moire28": {
+      "fraction": 0.15801681093469266,
+      "ber": 0.006328025566421057,
+      "remaining_total_fraction": 0.6441951127865244
+    }
+  },
+  "comparisons": {
+    "moire13_minus_untwisted_clean_fraction": 0.060395116821525374,
+    "moire13_minus_untwisted_block_fraction": 0.019018247672812988
+  },
+  "limitations": [
+    "No experimental replication, topology charge or measured receiver",
+    "No finite-aperture optics/laser/electronics power cost",
+    "Not a space propagation range",
+    "Raw OOK not spatial-mode multiplexed coding",
+    "Single parameterization; no sweep or statistical generalization"
+  ]
+}

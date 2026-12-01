@@ -6,6 +6,7 @@ import argparse
 import json
 import re
 import sys
+from contextlib import ExitStack
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -63,14 +64,20 @@ def main() -> None:
     if len(paths) != len(set(paths)):
         raise ValueError("staging batch contains duplicate output paths")
     for path in paths:
-        if path.exists():
+        if path.exists() or path.is_symlink():
             raise FileExistsError(f"staging output already exists: {path}")
 
     args.out.mkdir(parents=True, exist_ok=True)
-    for path, content in planned:
-        # Exclusive creation also prevents overwrites if another process races.
-        with path.open("x", encoding="utf-8") as stream:
-            stream.write(content)
+    with ExitStack() as rollback:
+        for path, content in planned:
+            # Register cleanup only after exclusive creation. A competing
+            # invocation's files must survive a failed batch.
+            with path.open("x", encoding="utf-8") as stream:
+                rollback.callback(path.unlink, missing_ok=True)
+                stream.write(content)
+        rollback.pop_all()
+
+    for path in paths:
         print(path)
 
 

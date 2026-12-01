@@ -10,6 +10,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "roundup_to_quests.py"
@@ -87,3 +89,26 @@ def test_changed_metric_cannot_replace_earlier_proposal(tmp_path: Path) -> None:
     assert "staging output already exists" in second.stderr
     assert _snapshot(output) == before
     assert "Different metric" not in proposal.read_text(encoding="utf-8")
+
+
+def test_late_collision_removes_only_this_invocations_files(tmp_path, monkeypatch):
+    from scripts import roundup_to_quests
+
+    roundup = tmp_path / "roundup.md"
+    output = tmp_path / "staged"
+    _roundup(roundup, success_metric="Race fixture")
+    original_open = Path.open
+
+    def open_with_competing_proposal(path, mode="r", *args, **kwargs):
+        if mode == "x" and path.parent == output and path.suffix == ".md":
+            with original_open(path, "x", encoding="utf-8") as other:
+                other.write("Another invocation owns this proposal.")
+        return original_open(path, mode, *args, **kwargs)
+
+    monkeypatch.setattr(sys, "argv", [str(SCRIPT), str(roundup), "--out", str(output)])
+    monkeypatch.setattr(Path, "open", open_with_competing_proposal)
+
+    with pytest.raises(FileExistsError):
+        roundup_to_quests.main()
+
+    assert list(_snapshot(output).values()) == [b"Another invocation owns this proposal."]
