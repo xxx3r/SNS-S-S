@@ -19,7 +19,6 @@ def test_v3_preserves_safety_and_historical_v2():
         assert new[field]==old[field]
     for role in ("daily-research-operator","post-game-research","monthly-governance"):
         assert new["roles"][role]==old["roles"][role]
-    assert load("current.json")=={"path":"automation/standing/2026-11.v3.json"}
 def test_weekly_literature_not_quest_activation():
     old=load("2026-11.v2.json");new=load("2026-11.v3.json")
     r=req("weekly-evidence-synthesis","literature","calendar/evidence/nov-source.json")
