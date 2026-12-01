@@ -23,7 +23,7 @@ Keep 1–8 active quests. Each quest must produce an inspectable artifact and st
 
 ## Selection rule
 
-Resolve `automation/standing/current.json` from freshly accepted main. The November Trio v2 policy is current, with a midmonth review on 2026-11-15 and expiry at 2026-12-01T07:00:00Z. Older policies remain historical replay authority only.
+Resolve `automation/standing/current.json` from freshly accepted main. The November Wheel v3 policy is current after qualified acceptance of its pointer, with a midmonth review on 2026-11-15 and expiry at 2026-12-01T07:00:00Z. Older policies remain historical replay authority only.
 
 QST-SYNTH-0001 R2 remains `NEEDS_SCIENTIFIC_DECISION`: electrical-failure useful delivery is unresolved in the accepted evaluator, so the sealed holdout stays untouched. QST-STOR-0002 remains P0 with only its declared fast-rotator route locally falsified.
 
@@ -31,6 +31,4 @@ QST-META-0001 completed after PR #116 accepted its missing assumptions boundary 
 
 PR #134's one-world SIM3 replay is present on main and must not be repeated. Its immutable receipt discloses post-execution standing validation, so this reconciliation does not promote the role/state partition into qualified scientific evidence or infer a bottleneck. QST-SIM-0003 remains active without another generation route.
 
-The bounded QST-SIM-0002 matrix is accepted and must not be repeated. Survey policy produced a small equal primary-endpoint gain in both declared rotation regimes and no survival difference, so the result supports neither a rotation-regime effect nor a mission-value claim. Irregular rotation, policy optimization, and resource accounting remain separate future protocols.
-
-QST-PV-0001 is now the independent work-conserving direction. Prepare a source-traceable parameter sheet with units, ranges, environment, duration, and primary-source provenance; preserve scenario bands when test conditions do not translate cleanly. Do not mix literature translation with SIM2 generation or treat one paper as flight qualification. See `calendar/roundups/2026-11-01.md` and `quests/dispositions/2026-11-01-sim2-appraisal.json`.
+QST-SIM-0002's fixed four-case experiment was **already accepted in PR #139 on November 1**; never regenerate the four worlds. A non-generating *observation-eligibility and metric-semantics* audit is one candidate next scientific step. It must test event credit versus valid sensing mode without altering frozen cases or inferring asteroid mission performance. Independent fallback: QST-CALENDAR-0001 deterministic staging/duplicate rejection or another ready unowned active quest. The three daily-wheel agents can move between eligible active quests and preserve independent ownership; no Weekly per-step permission is required. See `docs/research/SNS_RESEARCH_WHEEL_V3.md`, `calendar/roundups/2026-11-01.md` and `quests/dispositions/2026-11-01.json`.

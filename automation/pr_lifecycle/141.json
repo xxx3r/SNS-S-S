@@ -1,0 +1,14 @@
+{
+  "schema": "sns.pr-lifecycle.v1",
+  "pr_number": 141,
+  "quest_id": "QST-SYNTH-0001",
+  "acceptance_slice": "Decide SYNTH R2 service semantics and PTM/REF intake without generation",
+  "state": "merged",
+  "owner_run_id": "RUN-20261101T211824996144Z-monthly-governance-cf4989646db29f0bb273",
+  "source_commit": "006f7b2cd133cc39629e0584a1f6c40db937e272",
+  "head_commit": "af0416391495e8fe6b59958b1c9ec28611f57bd5",
+  "updated_at": "2026-11-01T21:35:46+00:00",
+  "next_review_after": "2026-11-15T18:00:00+00:00",
+  "supersedes": [],
+  "reason": "PR #141 was squash-merged after exact-head qualification and a completed no-findings review. GitHub reports final PR head 78c90d0b12d7d4534bbe86f9561a8ce36f106033 and merge commit af0416391495e8fe6b59958b1c9ec28611f57bd5. This update mechanically reflects the observed merge only; it does not widen the accepted A1 route, generate R2 worlds, consume the sealed holdout, accept PR #132, displace Weekly ownership of PR #140, or change scientific evidence, beliefs, policy, memory, or scheduler state."
+}
