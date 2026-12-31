@@ -12,11 +12,11 @@ Both independent investigations were preserved. December intake reproduced the o
 
 Use S15 as Q1 primary fit study. Keep S12 as comparator, H10 as historical and G1 as the separate bench demonstrator. Hold moiré pending a matched advantage against both controls. No assumed 3DI savings.
 
-Run python docs/research/s15_axial_control.py. In the smaller bend case the box base must be at most 0.190265 mm. The top contact requires 0.900 mm before lowering the battery. The fixed rib permits 0.650 mm travel. The remaining axial deficit is 0.059735 mm. This is a necessary-condition failure for the assumed arrangement. The larger bend case fails even more strongly. No hardware precision is implied.
+Run python docs/research/s15_axial_control.py. In the smaller bend case the box base must be at most 0.190265 mm. The top contact requires 0.900 mm before lowering the battery. The rib alone permits 0.650 mm travel. The higher central release limits it to 0.600 mm. The remaining axial deficit is 0.109735 mm. This is a necessary-condition failure for the assumed arrangement. The larger bend case fails even more strongly. No hardware precision is implied.
 
 ## First rotation
 
-Can moving the rib and release reservations down together recover the missing travel without creating another interference? Hold shell, fold, contact design and tolerances fixed. Start with 0.10 mm more downward travel. First reproduce the control. Distinguish packet-box feasibility from physical deployment.
+Can moving the rib and release reservations down together recover the missing travel without creating another interference? Hold shell, fold, contact design and tolerances fixed. Use 0.10 mm more downward travel as a negative control and test 0.15 mm. First reproduce the control. Distinguish packet-box feasibility from physical deployment.
 
 - Pre-Game verifies geometry inputs and declares the intended contacts and all nonbonded pairs. If the archive is inaccessible, report exactly which dimensions are missing.
 - Daily checks the shifted cell, contacts, packet, rib and release against each other and the wall with electronics absent. Return the smallest signed margin and limiting pair. A pass only licenses restoring the electronics in a later test.
