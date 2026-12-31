@@ -6,7 +6,7 @@ convention. Source component_placement_mm.csv SHA256
 plus CAD_PROTOCOL.json and packing_cad.py. Original archive remains external.
 Only the clearance convention is applied to the hypothetical packet/contact
 pair. The shell test requires containment alone. Contacts move with cell.
-Fixed rib seats, centered horizontal box, axial translation only. Assume all
+Fixed rib and release seats, centered horizontal box, axial translation only. Assume all
 electronics can disappear. No claim about other folds, contact designs,
 thermal performance, hardware or a complete assembly.
 """
@@ -21,7 +21,8 @@ def screen(bend):
     half = width / 2 + tol
     max_base = sqrt(radius**2 - 2 * half**2) - height - tol
     min_base = 0.700 + 2 * tol + gap
-    travel = -3.700 - (-4.550) - 2 * tol - gap
+    obstacle_top = max(-4.550, -4.500)  # rib and release respectively
+    travel = -3.700 - obstacle_top - 2 * tol - gap
     deficit = min_base - travel - max_base
     # Independent forward substitution at maximum downward travel.
     corner = sqrt(2 * half**2 + (min_base - travel + height + tol)**2)
@@ -32,7 +33,7 @@ def screen(bend):
 if __name__ == "__main__":
     mcu_sensor_gap = 4.8 - 2.25 - (2.85 + 2.03) / 2 - 2 * 0.05
     assert isclose(mcu_sensor_gap, 0.010)
-    for bend, expected in [(0.05, 0.059735), (0.10, 3.673537)]:
+    for bend, expected in [(0.05, 0.109735), (0.10, 3.723537)]:
         base, travel, deficit, corner = screen(bend)
         assert isclose(deficit, expected, abs_tol=1e-6)
         print(f"{bend=:.3f} {base=:.6f} {travel=:.6f} {deficit=:.6f} {corner=:.6f}")
